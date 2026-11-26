@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edycja</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <form action="" method="post">
+        <span>Tytuł</span> <input type="text" id="title" name="title" placeholder="Tytuł" value="<%= book.title %>" required><br>
+        <span>Autor</span> <input type="text" id="author" name="author" placeholder="Autor" value="<%= book.author %>" required><br>
+        <span>Rok</span> <input type="number" id="year" name="year" placeholder="Rok" value="<%= book.year %>"><br>
+        <span>Opis</span> <input type="text" id="description" name="description" placeholder="Opis" value="<%= book.description %>" required><br>
+        <span>Status</span> <select id="status" name="status">
+            <option value="available" <%= book.status === "available" ? "selected" : "" %> >Dostępna</option>
+            <option value="borrowed" <%= book.status === "borrowed" ? "selected" : "" %>>Wypożyczona</option>
+        </select><br>
+        <button type="submit">Zmień</button>
+    </form>
+</body>
+</html>

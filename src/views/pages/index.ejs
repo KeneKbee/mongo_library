@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widok główny</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <h2>Książki:</h2>
+    <ul>
+        <% for(book of books) { %>
+            <li><a href="edit/<%=book._id%>"><%= `${book.title} ${book.status === "available" ? "Dostępna" : "Wypożyczona"}` %></a> <a href="delete/<%=book._id%>" style="color: red">Usuń</a></li>
+        <% } %>
+    </ul>
+</body>
+</html>
